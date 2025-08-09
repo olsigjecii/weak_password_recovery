@@ -9,6 +9,7 @@ Weak password recovery occurs when an application's mechanism for resetting forg
 The core vulnerability we will explore is the use of a **predictable, non-random password reset token**. Specifically, the application generates a token by simply creating an MD5 hash of the user's email address. [cite: 38] Because MD5 hashes are deterministic, an attacker who knows their victim's email can generate the exact same token, bypass the email verification step, and reset the password.
 
 This project implements two distinct API paths:
+
 * `/vulnerable`: Demonstrates the flawed password reset flow using a predictable MD5 hash.
 * `/secure`: Shows the mitigated flow using a cryptographically strong, randomly generated UUID as the reset token. [cite: 64, 84]
 
@@ -17,21 +18,20 @@ This project implements two distinct API paths:
 Follow these steps to get the demo application running on your local machine.
 
 ### Prerequisites
+
 * [Rust programming language](https://www.rust-lang.org/tools/install) installed.
 * A command-line terminal with `curl`.
 
 ### Instructions
 
-1. **Save the Code**: Save the `Cargo.toml` and `src/main.rs` files provided above into a new directory named `weak-password-recovery-lesson`.
-
-2. **Run the Application**: Open your terminal, navigate into the project directory, and start the server with Cargo.
+**Run the Application**: Open your terminal, navigate into the project directory, and start the server with Cargo.
 
     ```bash
-    cd weak-password-recovery-lesson
     cargo run
-    ```
+
+    # The server will start on `http://127.0.0.1:8080`. You will see log messages in your terminal.
     
-    The server will start on `http://127.0.0.1:8080`. You will see log messages in your terminal.
+    ```
 
 ## 💥 Demonstrating the Vulnerability
 
