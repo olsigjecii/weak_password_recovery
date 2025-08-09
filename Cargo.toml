@@ -1,0 +1,16 @@
+[package]
+name = "weak_password_recovery"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+actix-web = "4.4.0"
+serde = { version = "1.0", features = ["derive"] }
+chrono = { version = "0.4", features = ["serde"] }
+uuid = { version = "1.4", features = ["v4", "serde"] }
+# The sha2 crate is a reliable alternative for demonstrating deterministic hashing.
+sha2 = "0.10.8"
+dashmap = "5.5.3"
+lazy_static = "1.4.0"
+env_logger = "0.10.0"
+log = "0.4.20"
