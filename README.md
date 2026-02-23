@@ -1,17 +1,17 @@
-# Weak Password Recovery in Rust: A Snyk Learn Lesson
+# Weak Password Recovery in Rust 🦀
 
 ## 📖 Lesson Summary
 
 This lesson demonstrates a **Weak Password Recovery** vulnerability within a Rust application built with the `actix-web` framework.
 
-Weak password recovery occurs when an application's mechanism for resetting forgotten passwords can be subverted by an attacker, allowing them to reset another user's password without their consent.This often leads to a full account takeover.
+Weak password recovery occurs when an application's mechanism for resetting forgotten passwords can be subverted by an attacker, allowing them to reset another user's password without their consent. This often leads to a full account takeover.
 
-The core vulnerability we will explore is the use of a **predictable, non-random password reset token**. Specifically, the application generates a token by simply creating an MD5 hash of the user's email address. [cite: 38] Because MD5 hashes are deterministic, an attacker who knows their victim's email can generate the exact same token, bypass the email verification step, and reset the password.
+The core vulnerability we will explore is the use of a **predictable, non-random password reset token**. Specifically, the application generates a token by simply creating an MD5 hash of the user's email address. Because MD5 hashes are deterministic, an attacker who knows their victim's email can generate the exact same token, bypass the email verification step, and reset the password.
 
 This project implements two distinct API paths:
 
-* `/vulnerable`: Demonstrates the flawed password reset flow using a predictable MD5 hash.
-* `/secure`: Shows the mitigated flow using a cryptographically strong, randomly generated UUID as the reset token. [cite: 64, 84]
+- `/vulnerable`: Demonstrates the flawed password reset flow using a predictable MD5 hash.
+- `/secure`: Shows the mitigated flow using a cryptographically strong, randomly generated UUID as the reset token.
 
 ## 🚀 Application Setup
 
@@ -19,8 +19,8 @@ Follow these steps to get the demo application running on your local machine.
 
 ### Prerequisites
 
-* [Rust programming language](https://www.rust-lang.org/tools/install) installed.
-* A command-line terminal with `curl`.
+- [Rust programming language](https://www.rust-lang.org/tools/install) installed.
+- A command-line terminal with `curl`.
 
 ### Instructions
 
@@ -30,7 +30,7 @@ Follow these steps to get the demo application running on your local machine.
     cargo run
 
     # The server will start on `http://127.0.0.1:8080`. You will see log messages in your terminal.
-    
+
     ```
 
 ## 💥 Demonstrating the Vulnerability
